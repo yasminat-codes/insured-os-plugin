@@ -25,4 +25,4 @@ def _drop_own_cache():
 
 _drop_own_cache()
 
-__version__ = "0.2.3"
+__version__ = "0.2.4"
