@@ -1,0 +1,27 @@
+{
+  "name": "insured-os",
+  "displayName": "Insured OS",
+  "version": "0.2.3",
+  "engines": {
+    "claude-code": ">=2.1.299"
+  },
+  "description": "Runs a life and annuity insurance agency inside Claude: leads, follow-up, appointments, applications, client care and compliance checks, with Insured Growth, Insured Studio, Insured Recruit and Insured HQ for more. Claude drafts and prepares; the licensed agent approves, signs and submits.",
+  "author": {
+    "name": "Yasmine Seidu at Insured OS"
+  },
+  "keywords": [
+    "insurance",
+    "life insurance",
+    "annuities",
+    "insurance agent",
+    "crm",
+    "compliance",
+    "follow-up",
+    "recruiting"
+  ],
+  "network": {
+    "hosts": []
+  },
+  "homepage": "https://insuredos.com",
+  "privacyPolicyUrl": "https://insuredos.com/legal/privacy"
+}

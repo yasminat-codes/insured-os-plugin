@@ -1,0 +1,94 @@
+{
+ "_note": "Insured OS's own general application checklist: the items most often missing when an application comes back not in good order. It is not any carrier's rules. Carrier-specific requirements come only from material in the agent's carrier catalog. Edit this file to change the general list; the logic in application.py reads it.",
+ "general": [
+  "insured_name",
+  "insured_dob",
+  "insured_state",
+  "owner_name",
+  "payor_name",
+  "product_name",
+  "payment_method",
+  "existing_coverage",
+  "replacing"
+ ],
+ "by_product": {
+  "term": [
+   "face_amount",
+   "billing_mode",
+   "beneficiaries"
+  ],
+  "whole_life": [
+   "face_amount",
+   "billing_mode",
+   "beneficiaries"
+  ],
+  "iul": [
+   "face_amount",
+   "billing_mode",
+   "beneficiaries"
+  ],
+  "final_expense": [
+   "face_amount",
+   "billing_mode",
+   "beneficiaries"
+  ],
+  "life": [
+   "face_amount",
+   "billing_mode",
+   "beneficiaries"
+  ],
+  "other": [
+   "face_amount",
+   "billing_mode",
+   "beneficiaries"
+  ],
+  "annuity": [
+   "premium_amount",
+   "funding_source",
+   "beneficiaries",
+   "exchange_1035"
+  ]
+ },
+ "beneficiary_fields": [
+  "beneficiary_name",
+  "beneficiary_relationship",
+  "beneficiary_share",
+  "beneficiary_dob"
+ ],
+ "labels": {
+  "insured_name": "insured's full name",
+  "insured_dob": "insured's date of birth",
+  "insured_state": "state where the insured lives",
+  "owner_name": "policy owner",
+  "payor_name": "who pays the premium",
+  "product_name": "product name",
+  "payment_method": "how the premium is paid",
+  "existing_coverage": "whether they have life insurance or an annuity now",
+  "replacing": "whether this replaces existing coverage",
+  "face_amount": "face amount",
+  "billing_mode": "billing mode",
+  "draft_day": "draft day",
+  "beneficiaries": "beneficiaries",
+  "beneficiary_name": "beneficiary name",
+  "beneficiary_relationship": "beneficiary relationship",
+  "beneficiary_share": "beneficiary share",
+  "beneficiary_dob": "beneficiary date of birth",
+  "premium_amount": "premium amount",
+  "funding_source": "where the premium money comes from",
+  "exchange_1035": "whether money moves in a 1035 exchange",
+  "best_interest_worksheet_done": "whether the best-interest worksheet is finished",
+  "existing_coverage_amount": "how much coverage they have now"
+ },
+ "owners": {
+  "existing_coverage": "agent (ask the client)",
+  "replacing": "agent (ask the client)",
+  "exchange_1035": "agent (ask the client)"
+ },
+ "agent_enters": [
+  "Social Security numbers",
+  "bank account and routing numbers for the draft",
+  "driver's license or other ID details",
+  "health and lifestyle answers, asked from the carrier's own questions with your client",
+  "every signature and the submit step (you and your client)"
+ ]
+}

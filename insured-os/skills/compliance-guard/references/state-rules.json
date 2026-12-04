@@ -1,0 +1,417 @@
+{
+ "version": "2026.11.15",
+ "_note": "Verify with counsel before release (open question 46 in docs/13-open-questions.md). Seed rules from research in November 2026. This is not legal advice. An insurance compliance attorney must review every entry before any paid sale. Entries marked \"verify\": true are ones we are less sure of; they are applied anyway because a stricter rule is the safer mistake. Newer rules arrive through the license connector as <data folder>/rules/state-rules.json with a higher version.",
+ "federal": {
+  "call_window_local": [
+   "08:00",
+   "21:00"
+  ],
+  "optout_max_business_days": 10,
+  "ebr_purchase_months": 18,
+  "ebr_inquiry_months": 3,
+  "texts_count_as_calls": true,
+  "revoke_all_effective": "2027-01-31",
+  "revoke_all_note": "FCC revoke-all rule (an opt-out covers every robocall and robotext from that sender) is delayed to 2027-01-31. Insured OS already behaves as if it applies.",
+  "one_to_one_consent_note": "FCC one-to-one consent rule was vacated by the Eleventh Circuit in January 2025. Prior express written consent is still required for automated marketing calls and texts.",
+  "optout_keywords": [
+   "stop",
+   "stopall",
+   "stop all",
+   "unsubscribe",
+   "cancel",
+   "end",
+   "quit",
+   "revoke",
+   "opt out",
+   "optout",
+   "remove me",
+   "do not text",
+   "don't text",
+   "do not call",
+   "don't call",
+   "alto",
+   "parar",
+   "para",
+   "basta",
+   "cancelar",
+   "baja",
+   "darme de baja",
+   "no me escribas",
+   "no me llames",
+   "no mas mensajes",
+   "no más mensajes"
+  ],
+  "gift_cap_default_usd": 25
+ },
+ "time_zones_note": "Every zone a state uses, main zone first. For states with more than one zone the engine applies the strictest reading: a call must be inside the window in every zone the state uses, which means the latest start and the earliest end across its zones. Smaller pockets (for example Navajo Nation in Arizona, which keeps daylight time) are included for the same reason.",
+ "time_zones": {
+  "AL": [
+   "America/Chicago"
+  ],
+  "AK": [
+   "America/Anchorage",
+   "America/Adak"
+  ],
+  "AZ": [
+   "America/Phoenix",
+   "America/Denver"
+  ],
+  "AR": [
+   "America/Chicago"
+  ],
+  "CA": [
+   "America/Los_Angeles"
+  ],
+  "CO": [
+   "America/Denver"
+  ],
+  "CT": [
+   "America/New_York"
+  ],
+  "DE": [
+   "America/New_York"
+  ],
+  "DC": [
+   "America/New_York"
+  ],
+  "FL": [
+   "America/New_York",
+   "America/Chicago"
+  ],
+  "GA": [
+   "America/New_York"
+  ],
+  "HI": [
+   "Pacific/Honolulu"
+  ],
+  "ID": [
+   "America/Boise",
+   "America/Los_Angeles"
+  ],
+  "IL": [
+   "America/Chicago"
+  ],
+  "IN": [
+   "America/Indiana/Indianapolis",
+   "America/Chicago"
+  ],
+  "IA": [
+   "America/Chicago"
+  ],
+  "KS": [
+   "America/Chicago",
+   "America/Denver"
+  ],
+  "KY": [
+   "America/Kentucky/Louisville",
+   "America/Chicago"
+  ],
+  "LA": [
+   "America/Chicago"
+  ],
+  "ME": [
+   "America/New_York"
+  ],
+  "MD": [
+   "America/New_York"
+  ],
+  "MA": [
+   "America/New_York"
+  ],
+  "MI": [
+   "America/Detroit",
+   "America/Menominee"
+  ],
+  "MN": [
+   "America/Chicago"
+  ],
+  "MS": [
+   "America/Chicago"
+  ],
+  "MO": [
+   "America/Chicago"
+  ],
+  "MT": [
+   "America/Denver"
+  ],
+  "NE": [
+   "America/Chicago",
+   "America/Denver"
+  ],
+  "NV": [
+   "America/Los_Angeles",
+   "America/Denver"
+  ],
+  "NH": [
+   "America/New_York"
+  ],
+  "NJ": [
+   "America/New_York"
+  ],
+  "NM": [
+   "America/Denver"
+  ],
+  "NY": [
+   "America/New_York"
+  ],
+  "NC": [
+   "America/New_York"
+  ],
+  "ND": [
+   "America/Chicago",
+   "America/Denver"
+  ],
+  "OH": [
+   "America/New_York"
+  ],
+  "OK": [
+   "America/Chicago"
+  ],
+  "OR": [
+   "America/Los_Angeles",
+   "America/Boise"
+  ],
+  "PA": [
+   "America/New_York"
+  ],
+  "RI": [
+   "America/New_York"
+  ],
+  "SC": [
+   "America/New_York"
+  ],
+  "SD": [
+   "America/Chicago",
+   "America/Denver"
+  ],
+  "TN": [
+   "America/Chicago",
+   "America/New_York"
+  ],
+  "TX": [
+   "America/Chicago",
+   "America/Denver"
+  ],
+  "UT": [
+   "America/Denver"
+  ],
+  "VT": [
+   "America/New_York"
+  ],
+  "VA": [
+   "America/New_York"
+  ],
+  "WA": [
+   "America/Los_Angeles"
+  ],
+  "WV": [
+   "America/New_York"
+  ],
+  "WI": [
+   "America/Chicago"
+  ],
+  "WY": [
+   "America/Denver"
+  ],
+  "PR": [
+   "America/Puerto_Rico"
+  ],
+  "VI": [
+   "America/St_Thomas"
+  ],
+  "GU": [
+   "Pacific/Guam"
+  ],
+  "AS": [
+   "Pacific/Pago_Pago"
+  ],
+  "MP": [
+   "Pacific/Saipan"
+  ]
+ },
+ "holidays_note": "Where a state bans sales calls on holidays we use the federal holiday list as a stand-in for the state list. Verify each state's own holiday list with counsel.",
+ "states": {
+  "FL": {
+   "call_start": "08:00",
+   "call_end": "20:00",
+   "max_sales_calls_24h": 3,
+   "cap_channels": [
+    "call",
+    "sms",
+    "voicemail"
+   ],
+   "cap_note": "Florida Telephone Solicitation Act: 3 sales calls (calls, texts, voicemails) on the same subject in 24 hours.",
+   "applies_to_licensed_agents": true,
+   "state_dnc_list": true,
+   "source": "docs/07-compliance.md"
+  },
+  "OK": {
+   "call_start": "08:00",
+   "call_end": "20:00",
+   "max_sales_calls_24h": 3,
+   "cap_channels": [
+    "call",
+    "sms",
+    "voicemail"
+   ],
+   "state_dnc_list": true,
+   "source": "docs/07-compliance.md"
+  },
+  "MD": {
+   "call_start": "08:00",
+   "call_end": "20:00",
+   "max_sales_calls_24h": 3,
+   "cap_channels": [
+    "call",
+    "sms",
+    "voicemail"
+   ],
+   "gift_cap_usd": 25,
+   "source": "docs/07-compliance.md"
+  },
+  "WA": {
+   "call_end": "20:00",
+   "source": "docs/07-compliance.md"
+  },
+  "TX": {
+   "call_start": "09:00",
+   "call_end": "21:00",
+   "sunday_window": [
+    "12:00",
+    "21:00"
+   ],
+   "state_dnc_list": true,
+   "verify": true,
+   "note": "Texas telephone solicitation hours: 9 am to 9 pm Monday to Saturday, noon to 9 pm Sunday. Some insurance licensee exemptions may apply; verify."
+  },
+  "CT": {
+   "call_start": "09:00",
+   "call_end": "20:00",
+   "verify": true,
+   "note": "Connecticut 2023 telemarketing law limits telephonic sales calls to 9 am to 8 pm."
+  },
+  "MA": {
+   "call_end": "20:00",
+   "state_dnc_list": true,
+   "verify": true
+  },
+  "LA": {
+   "call_end": "20:00",
+   "sunday_calls": false,
+   "no_calls_on_holidays": true,
+   "state_dnc_list": true,
+   "verify": true
+  },
+  "AL": {
+   "call_end": "20:00",
+   "sunday_calls": false,
+   "no_calls_on_holidays": true,
+   "verify": true
+  },
+  "MS": {
+   "call_end": "20:00",
+   "sunday_calls": false,
+   "verify": true
+  },
+  "CO": {
+   "state_dnc_list": true
+  },
+  "IN": {
+   "state_dnc_list": true
+  },
+  "MO": {
+   "state_dnc_list": true
+  },
+  "PA": {
+   "state_dnc_list": true
+  },
+  "TN": {
+   "state_dnc_list": true
+  },
+  "WY": {
+   "state_dnc_list": true
+  },
+  "MN": {
+   "gift_cap_usd": 25,
+   "source": "docs/07-compliance.md"
+  },
+  "CA": {
+   "license_number_on_emails": true,
+   "license_number_on_websites": true,
+   "license_number_pattern": "0[A-Z0-9][0-9]{5}",
+   "website_disclosure": [
+    "your name as filed with the California Department of Insurance",
+    "state of domicile and principal place of business",
+    "your California license number",
+    "the word insurance"
+   ],
+   "source": "docs/07-compliance.md",
+   "verify": true,
+   "note": "California wants the license number on emails about licensed activity and specific details on websites. The exact list needs counsel's review."
+  },
+  "NY": {
+   "annuity_rule": "Regulation 187",
+   "reg187_applies_to": [
+    "life",
+    "annuity"
+   ],
+   "gift_cap_usd": 25,
+   "source": "docs/07-compliance.md",
+   "note": "New York Regulation 187 sets a best-interest standard for life insurance and annuity sales. Use the New York forms."
+  }
+ },
+ "state_dnc_lists": [
+  "CO",
+  "FL",
+  "IN",
+  "LA",
+  "MA",
+  "MO",
+  "OK",
+  "PA",
+  "TN",
+  "TX",
+  "WY"
+ ],
+ "annuity": {
+  "best_interest_all_states": true,
+  "model": "NAIC Model 275",
+  "requires": [
+   "best-interest worksheet (needs, goals, finances, why this product)",
+   "disclosure",
+   "agent annuity training current"
+  ]
+ },
+ "replacement": {
+  "model": "NAIC Model 613",
+  "includes_1035_exchange": true
+ },
+ "meta_ads": {
+  "special_ad_category": "financial_products",
+  "accepted_values": [
+   "financial_products",
+   "financial_products_and_services",
+   "financial_products_services",
+   "financial products and services"
+  ],
+  "restricted_targeting": [
+   "age",
+   "gender",
+   "zip",
+   "postal_code",
+   "zip_codes",
+   "detailed_demographics",
+   "lookalike"
+  ],
+  "allowed_age_range": [
+   18,
+   65
+  ],
+  "min_radius": {
+   "miles": 15,
+   "verify": true,
+   "note": "Meta's special ad categories limit location targeting; a radius around a city or address usually has to be at least 15 miles. Verify with Meta's current rules."
+  },
+  "targeting_note": "Ages must stay 18 to 65+ and all genders; no ZIP code, detailed demographic or lookalike targeting."
+ }
+}

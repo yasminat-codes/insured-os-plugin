@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "insured-os-account": {
+      "type": "http",
+      "url": "https://account.insuredos.com/mcp"
+    }
+  }
+}

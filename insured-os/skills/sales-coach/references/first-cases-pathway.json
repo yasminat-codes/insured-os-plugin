@@ -1,0 +1,50 @@
+{
+ "_note": "The first-cases pathway: five short steps, one part of the call each. A step is done when a practice session for it is logged; the applied task is the agent's own next real conversation (or, for someone not licensed and appointed yet, a run-through with a mentor or teammate). Done means practised, never a sale or an income. Edit wording here, not in the tool.",
+ "steps": [
+  {
+   "id": "1-opener",
+   "title": "Open the call",
+   "focus": "opener",
+   "persona": "nervous-senior",
+   "rehearsal": "A 10-minute role-play: open the call with the nervous senior, say why you're calling, and get her okay to a short agenda.",
+   "applied": "On your next real appointment, use the same opener and notice whether they agreed to the agenda. Tell me how it went.",
+   "applied_unlicensed": "Run the same opener with your mentor or a licensed teammate playing the client. Tell me how it went."
+  },
+  {
+   "id": "2-discovery",
+   "title": "Ask before you present",
+   "focus": "discovery",
+   "persona": "skeptical-parent",
+   "rehearsal": "A 15-minute fact finder with the skeptical parent: existing coverage, family, debts and budget, before any numbers.",
+   "applied": "On your next real fact finder, ask about existing coverage and budget before you show a single number.",
+   "applied_unlicensed": "Walk your mentor through the fact finder questions as if they were the client, in order, before any numbers."
+  },
+  {
+   "id": "3-presentation",
+   "title": "Explain it in plain words",
+   "focus": "presentation",
+   "persona": "already-covered",
+   "rehearsal": "Explain one option to the client who's already covered in under two minutes, tied to what he told you, with any figure called an estimate.",
+   "applied": "On your next real presentation, explain the option in under two minutes and ask what questions they have.",
+   "applied_unlicensed": "Explain one product to your mentor in under two minutes and ask them what was unclear."
+  },
+  {
+   "id": "4-objections",
+   "title": "Handle 'we'll think about it'",
+   "focus": "objections",
+   "persona": "think-about-it-spouse",
+   "rehearsal": "A 10-minute role-play with the careful spouse: acknowledge, ask what she'd want to think over, answer honestly.",
+   "applied": "Write down the next objection you hear on a real call, then bring it back here so we can practise it.",
+   "applied_unlicensed": "Ask your mentor which objection they hear most, and practise it here with them listening."
+  },
+  {
+   "id": "5-close",
+   "title": "Agree a next step",
+   "focus": "close",
+   "persona": "too-expensive",
+   "rehearsal": "A 10-minute role-play with the budget-minded mom: ask what monthly amount works and agree a clear next step, no pressure.",
+   "applied": "End your next real appointment with a next step the client agrees to, on a named day.",
+   "applied_unlicensed": "Practise asking for a next step with your mentor playing the client."
+  }
+ ]
+}

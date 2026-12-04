@@ -1,0 +1,77 @@
+{
+  "description": "The send hook runs for every connector tool that isn't plainly a read, and decides in code whether it is a message to a person.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.+__(?:.*(?:[_-][Aa][Nn][Dd][_-]|And)(?:[Ss][Ee][Nn][Dd]|[Ss][Ee][Nn][Dd][Ss]|[Pp][Uu][Bb][Ll][Ii][Ss][Hh]|[Ss][Cc][Hh][Ee][Dd][Uu][Ll][Ee]|[Ss][Cc][Hh][Ee][Dd][Uu][Ll][Ee][Dd]|[Qq][Uu][Ee][Uu][Ee]|[Bb][Rr][Oo][Aa][Dd][Cc][Aa][Ss][Tt]|[Ff][Oo][Rr][Ww][Aa][Rr][Dd]|[Ss][Uu][Bb][Mm][Ii][Tt]|[Dd][Ee][Ll][Ii][Vv][Ee][Rr]|[Rr][Ee][Ll][Ee][Aa][Ss][Ee])(?=[_-]|[A-Z]|$).*|(?!(?:get|list|search|read|fetch|find|count|view|show|lookup|load|describe|query|status|check|preview|validate|estimate|download|export|GET|LIST|SEARCH|READ|FETCH|FIND|COUNT|VIEW|SHOW|LOOKUP|LOAD|DESCRIBE|QUERY|Get|List|Search|Read|Fetch|Find|Count|View|Show|Lookup|Load|Describe|Query)(?:[_-]|[A-Z]|$)).+)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/run\" scripts/hooks/pre_send.py",
+            "timeout": 60,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__(?:.+?__(?!(?:get|list|search|read|fetch|find|count|view|show|lookup|load|describe|query|status|check|cancel|delete|remove|archive|download|export|preview|validate|estimate)(?:[_-]|[A-Z]|$)|[Uu]n[_-]?(?:[Pp]ublish|[Dd]eploy))(?![A-Za-z0-9_-]*(?:[Pp]osts?|POSTS?|[Tt]weets?|[Ss]tor(?:y|ies)|[Rr]eels?))(?=[A-Za-z0-9_-]*(?:[Dd]eploy|[Pp]ublish))(?=[A-Za-z0-9_-]*(?:[Ss]ite|[Pp]roject|[Pp]age))[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*|.*(?:[Vv]ercel|[Nn]etlify).*__(?!(?:get|list|search|read|fetch|find|count|view|show|lookup|load|describe|query|status|check|cancel|delete|remove|archive|download|export|preview|validate|estimate)(?:[_-]|[A-Z]|$)|[Uu]n[_-]?(?:[Pp]ublish|[Dd]eploy))(?=[A-Za-z0-9_-]*(?:[Dd]eploy|[Pp]ublish))[A-Za-z0-9-]+(?:_[A-Za-z0-9-]+)*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/run\" scripts/hooks/pre_site_publish.py",
+            "timeout": 30,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^mcp__(?=.*(?:[Bb]rowser|[Cc]hrome|[Cc]omputer|[Pp]laywright|[Pp]uppeteer)).*__(?:computer|[A-Za-z_]*batch|form_input|javascript_tool|javascript_exec|[A-Za-z_]*navigate[A-Za-z_]*|[A-Za-z_]*(?:click|type|key|fill|select_option|press|evaluate|run_code|upload|drag|dialog|mouse_down|mouse_up|menu)[A-Za-z_]*)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/run\" scripts/hooks/pre_eapp_action.py",
+            "timeout": 15,
+            "onFailure": "block"
+          }
+        ]
+      },
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/run\" scripts/hooks/pre_shell_send.py",
+            "timeout": 10,
+            "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^mcp__.+__(?:.*(?:[_-][Aa][Nn][Dd][_-]|And)(?:[Ss][Ee][Nn][Dd]|[Ss][Ee][Nn][Dd][Ss]|[Pp][Uu][Bb][Ll][Ii][Ss][Hh]|[Ss][Cc][Hh][Ee][Dd][Uu][Ll][Ee]|[Ss][Cc][Hh][Ee][Dd][Uu][Ll][Ee][Dd]|[Qq][Uu][Ee][Uu][Ee]|[Bb][Rr][Oo][Aa][Dd][Cc][Aa][Ss][Tt]|[Ff][Oo][Rr][Ww][Aa][Rr][Dd]|[Ss][Uu][Bb][Mm][Ii][Tt]|[Dd][Ee][Ll][Ii][Vv][Ee][Rr]|[Rr][Ee][Ll][Ee][Aa][Ss][Ee])(?=[_-]|[A-Z]|$).*|(?!(?:get|list|search|read|fetch|find|count|view|show|lookup|load|describe|query|status|check|preview|validate|estimate|download|export|GET|LIST|SEARCH|READ|FETCH|FIND|COUNT|VIEW|SHOW|LOOKUP|LOAD|DESCRIBE|QUERY|Get|List|Search|Read|Fetch|Find|Count|View|Show|Lookup|Load|Describe|Query)(?:[_-]|[A-Z]|$)).+)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/run\" scripts/hooks/post_send_log.py",
+            "timeout": 30,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/scripts/run\" scripts/hooks/session_context.py",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ]
+  }
+}

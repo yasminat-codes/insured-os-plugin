@@ -1,0 +1,246 @@
+{
+  "system_check": {
+    "spoken": "your computer check",
+    "spoken_desktop_app": "the workspace check",
+    "ask": {
+      "header": "Claude",
+      "question": "How well do you know Claude?",
+      "options": [
+        {
+          "label": "I'm new to Claude (Recommended)",
+          "description": "Show the basics first.",
+          "value": "new"
+        },
+        {
+          "label": "I've used it a bit",
+          "description": "I'll explain as we go.",
+          "value": "some"
+        },
+        {
+          "label": "I use it every day",
+          "description": "I'll keep this short.",
+          "value": "daily"
+        }
+      ]
+    },
+    "after_answer": [
+      "ios_settings.py --set claude_experience=<new|some|daily>"
+    ],
+    "note": "This answer never marks the step. Setup marks system_check with --mark-step only after the system check says ready: true."
+  },
+  "welcome_mode": {
+    "spoken": "how you work (solo, owner or team)",
+    "ask": {
+      "questions": [
+        {
+          "header": "Start",
+          "question": "What would help you most right now?",
+          "options": [
+            {
+              "label": "Fix one thing first (Recommended)",
+              "description": "Pick the one job that's costing you the most. I'll set up just that. About 5 minutes.",
+              "value": "one-job"
+            },
+            {
+              "label": "Quick setup",
+              "description": "The essentials for everything, so drafts are safe and sound like you today. About 15 minutes.",
+              "value": "fast"
+            },
+            {
+              "label": "Full setup",
+              "description": "Everything, properly: your whole book, your tools and checks tuned to how you work. About 45 minutes.",
+              "value": "full"
+            }
+          ]
+        },
+        {
+          "header": "How you work",
+          "question": "How do you work?",
+          "options": [
+            {
+              "label": "Solo agent",
+              "description": "Just you, selling and looking after your clients.",
+              "value": "solo"
+            },
+            {
+              "label": "Agency owner",
+              "description": "You run an agency or lead a team of agents.",
+              "value": "owner"
+            },
+            {
+              "label": "Agent on a team",
+              "description": "You sell as part of someone else's agency or team.",
+              "value": "team"
+            }
+          ]
+        },
+        {
+          "header": "Approvals",
+          "question": "Should Claude ask you before each action it takes on your computer?",
+          "only_in": "desktop-app",
+          "options": [
+            {
+              "label": "Yes, ask me each time (Recommended)",
+              "description": "You see and okay every action, the safest way to start.",
+              "value": "manual"
+            },
+            {
+              "label": "No, keep it automatic",
+              "description": "Claude asks only for some actions.",
+              "value": "auto"
+            }
+          ]
+        }
+      ]
+    },
+    "after_answer": [
+      "ios_settings.py --set setup_lane=<one-job|fast|full> --set mode=<solo|owner|team> --mark-step welcome_mode"
+    ],
+    "note": "The Approvals question is asked only in Claude's desktop app; --next leaves it out elsewhere. Its answer changes a setting in the app, not settings.json (lanes.md, Approvals)."
+  },
+  "interview": {
+    "spoken": "the interview",
+    "ask": {
+      "header": "Your work",
+      "question": "What's your name, where are you licensed, what do you sell and what time zone do you work in?",
+      "options": []
+    },
+    "after_answer": [
+      "ios_settings.py --mark-step interview"
+    ],
+    "note": "--mark-step interview is refused while the name, licensed states, products or time zone is blank in the profile."
+  },
+  "brand_voice": {
+    "spoken": "your brand voice",
+    "ask": {
+      "header": "Voice",
+      "question": "How should I learn your voice?",
+      "options": [
+        {
+          "label": "Learn from sent email (Recommended)",
+          "description": "I'll ask before reading email.",
+          "value": "email"
+        },
+        {
+          "label": "Show me the picker",
+          "description": "Choose from a few short examples.",
+          "value": "picker"
+        }
+      ]
+    },
+    "after_answer": [
+      "ios_settings.py --mark-step brand_voice"
+    ]
+  },
+  "connect_tools": {
+    "spoken": "connecting your tools",
+    "ask": {
+      "header": "Tools",
+      "question": "What do you use for your CRM, calendar, email and texting?",
+      "options": []
+    },
+    "after_answer": [
+      "ios_settings.py --mark-step connect_tools"
+    ]
+  },
+  "crm": {
+    "spoken": "your CRM",
+    "ask": {
+      "header": "Your CRM",
+      "question": "Where should your clients and leads live? You can change this later. No health details ever go in it.",
+      "options": [
+        {
+          "label": "Claude Sheets (Recommended)",
+          "description": "Lives inside Claude and stays up to date. View it on your phone, export to Excel.",
+          "value": "claude-sheets"
+        },
+        {
+          "label": "Google Sheets",
+          "description": "If you already live in Google.",
+          "value": "google-sheets"
+        },
+        {
+          "label": "Simple files in your Insured OS folder",
+          "description": "Always works, no connection needed.",
+          "value": "local-csv"
+        },
+        {
+          "label": "My current CRM",
+          "description": "GoHighLevel or HubSpot support is coming; I'll keep a sheet alongside for now.",
+          "value": "current"
+        }
+      ]
+    },
+    "after_answer": [
+      "ios_settings.py --set crm.type=<claude-sheets|google-sheets|local-csv|current>",
+      "(build the CRM they picked, as the CRM step in setup-steps.md says, before marking the step)",
+      "ios_settings.py --mark-step crm"
+    ]
+  },
+  "import_book": {
+    "spoken": "bringing in your book",
+    "ask": {
+      "header": "Your book",
+      "question": "Do you have leads or client records you'd like to bring in?",
+      "options": [
+        {
+          "label": "Preview my file (Recommended)",
+          "description": "See the rows and stops before saving.",
+          "value": "preview"
+        },
+        {
+          "label": "Later",
+          "description": "Bring it in when you're ready.",
+          "value": "later"
+        }
+      ]
+    },
+    "after_answer": [
+      "ios_settings.py --mark-step import_book"
+    ]
+  },
+  "compliance_profile": {
+    "spoken": "your compliance profile",
+    "ask": {
+      "header": "Checks",
+      "question": "How do you want me to check your messages?",
+      "options": [
+        {
+          "label": "Warn me (Recommended)",
+          "description": "I point out anything risky and suggest a rewrite. You decide what goes out.",
+          "value": "balanced"
+        },
+        {
+          "label": "Hold risky messages",
+          "description": "I stop anything risky until it's changed. Strictest.",
+          "value": "careful"
+        },
+        {
+          "label": "Stay out of the way",
+          "description": "I only check stop requests. I won't comment on wording.",
+          "value": "hands-off"
+        }
+      ]
+    },
+    "after_answer": {
+      "fast": [
+        "ios_rules.py preset <balanced|careful|hands-off> --confirmed",
+        "ios_settings.py --set compliance_mode=safest-defaults --later compliance_profile"
+      ],
+      "full": [
+        "ios_rules.py preset <balanced|careful|hands-off> --confirmed",
+        "(ask the compliance profile questions, as the compliance step in setup-steps.md says)",
+        "ios_settings.py --mark-step compliance_profile"
+      ]
+    },
+    "note": "Full setup marks the step only once the profile's required keys are filled; until then --later compliance_profile keeps the safest settings."
+  },
+  "first_win": {
+    "spoken": "your first win",
+    "ask": null,
+    "after_answer": [
+      "ios_settings.py --mark-step first_win"
+    ],
+    "note": "No question here. The first-win reply's only question is the routines offer."
+  }
+}

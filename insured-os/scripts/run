@@ -1,0 +1,268 @@
+#!/bin/sh
+# Insured OS launcher (macOS, Linux, Git Bash on Windows).
+#
+# Usage: sh scripts/run <path relative to the plugin root> [args...]
+#   e.g. sh "${CLAUDE_PLUGIN_ROOT}/scripts/run" scripts/hooks/pre_send.py
+#        sh "${CLAUDE_PLUGIN_ROOT}/scripts/run" skills/setup/scripts/learn.py --state-dir DIR show
+#
+# Finds Python 3.9 or newer (INSURED_OS_PYTHON if set, then python3, python,
+# then "py -3"), checks the version for real (this also catches the Windows
+# Store "python" alias that only opens the Store), and runs the script with
+# the same arguments and stdin.
+#
+# On a Mac without Apple's command line tools (`xcode-select -p` fails),
+# /usr/bin/python3 is only a stand-in that pops up Apple's installer with no
+# warning. So the launcher never starts it then. It tries Homebrew and
+# python.org Pythons first (/opt/homebrew/bin, /usr/local/bin,
+# /Library/Frameworks/Python.framework), skips anything in /usr/bin, and if
+# nothing is left it says so plainly and points to the system check, which
+# explains the pop-up before anything opens. `xcode-select -p` itself never
+# pops anything up.
+#
+# Safety rules:
+#   - No usable Python: ask before apparent sends and keep the application stop.
+#     Logging hooks (post_*) exit 0, because they must never block.
+#     Informational hooks (session_*, like the SessionStart context hook, D48)
+#     exit 0 and print nothing, so no message shows at every session start.
+#     Once a session_* script has run, the launcher exits 0 and drops its
+#     stderr: any error there means no context, said nowhere.
+#   - A pre_* hook that crashes with any exit code other than 0 or 2 is turned
+#     into exit 2, so a crash can't wave a send through.
+#   - Only .py files inside the plugin folder can be run. Paths that start
+#     with / or a drive letter, or that contain "..", are refused.
+#
+# Uses shell built-ins only (plus xcode-select on a Mac, when it's there), so
+# it still works when PATH is nearly empty.
+
+NO_PY_HOOK="Insured OS can't run its safety check because Python isn't installed yet. Say 'run a system check'."
+NO_PY_OTHER="Insured OS needs Python 3.9 or newer, and I couldn't find it on this computer. Say 'run a system check'."
+NO_PY_MAC_HOOK="Insured OS can't run its safety check yet, because Python isn't ready on this Mac. I didn't start Apple's Python, because on this Mac that opens an install pop-up with no warning. Say 'run a system check'. It explains that pop-up before anything opens."
+NO_PY_MAC_OTHER="Insured OS needs Python 3.9 or newer, and it isn't ready on this Mac yet. I didn't start Apple's Python, because on this Mac that opens an install pop-up with no warning. Say 'run a system check'. It explains that pop-up before anything opens."
+CRASH_HOOK="The Insured OS safety check stopped with an error, so I blocked this step to be safe. Try again, and if it keeps happening say 'run a system check'."
+NO_PY_SEND="Python isn't on this computer, so I can't run the automatic check. Before you allow this: make sure you've read the exact words, and that this person hasn't asked you to stop. To get the automatic check back, say 'run a system check'."
+NO_PY_SITE="Python isn't on this computer, so I can't check this page before it goes live. Please read it over before you allow this."
+NO_PY_EAPP="I stopped here because this step looks like a sign, submit, bind or payment step. Please hand over to the agent."
+
+ask_without_python() {
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"ask","permissionDecisionReason":"%s"}}\n' "$1"
+  exit 0
+}
+
+read_hook_without_python() {
+  input=
+  while IFS= read -r line || [ -n "$line" ]; do
+    input=$input$line'
+'
+  done
+  if command -v tr >/dev/null 2>&1; then
+    input=$(printf '%s' "$input" | LC_ALL=C tr 'A-Z' 'a-z')
+  elif [ -x /usr/bin/tr ]; then
+    input=$(printf '%s' "$input" | LC_ALL=C /usr/bin/tr 'A-Z' 'a-z')
+  fi
+}
+
+if [ "$#" -lt 1 ] || [ -z "$1" ]; then
+  printf '%s\n' "Usage: run scripts/hooks/pre_send.py [arguments]. The path is relative to the Insured OS plugin folder." >&2
+  exit 2
+fi
+
+target=$1
+shift
+
+case "$0" in
+  */*) here=${0%/*} ;;
+  *) here=. ;;
+esac
+# CDPATH is cleared for this one cd: with "." in CDPATH, cd prints the folder
+# and root would hold it twice.
+root=$(CDPATH= cd -- "$here/.." 2>/dev/null && pwd) || root=""
+if [ -z "$root" ]; then
+  printf '%s\n' "Insured OS couldn't find its own plugin folder, so it stopped to be safe." >&2
+  exit 2
+fi
+
+name=${target##*/}
+name=${name##*\\}
+kind=other
+case "$name" in
+  pre_*) kind=pre ;;
+  post_*) kind=post ;;
+  session_*) kind=session ;;
+esac
+
+refuse() {
+  printf '%s\n' "Insured OS only runs its own scripts, so it won't run \"$target\". Give a path inside the plugin folder, like scripts/hooks/pre_send.py." >&2
+  exit 2
+}
+
+case "$target" in
+  /*|\\*|[A-Za-z]:*|..|../*|..\\*|*/..|*\\..|*/../*|*\\..\\*|*/..\\*|*\\../*) refuse ;;
+esac
+case "$target" in
+  *.py) ;;
+  *) refuse ;;
+esac
+
+script="$root/$target"
+if [ ! -f "$script" ]; then
+  printf '%s\n' "Insured OS couldn't find $target inside the plugin folder. The plugin may need reinstalling." >&2
+  exit 2
+fi
+
+VERSION_CHECK='import sys; sys.exit(0 if sys.version_info[:2] >= (3, 9) else 1)'
+
+py_ok() {
+  "$@" -c "$VERSION_CHECK" >/dev/null 2>&1 </dev/null
+}
+
+# Apple's command line tools. Only a Mac has xcode-select. When `-p` fails,
+# the tools are missing and Apple's Pythons in /usr/bin are pop-up stand-ins.
+# The two _INSURED_OS_TEST_ variables only exist so the tests can fake a Mac.
+APPLE_STUB_DIR=${_INSURED_OS_TEST_APPLE_STUB_DIR:-/usr/bin}
+MAC_PYTHONS=${_INSURED_OS_TEST_MAC_PYTHONS:-"/opt/homebrew/bin/python3 /usr/local/bin/python3 /Library/Frameworks/Python.framework/Versions/Current/bin/python3 /Library/Frameworks/Python.framework/Versions/3.*/bin/python3"}
+apple_tools_missing=no
+xcode_select=""
+if command -v xcode-select >/dev/null 2>&1; then
+  xcode_select=xcode-select
+elif [ -x /usr/bin/xcode-select ]; then
+  xcode_select=/usr/bin/xcode-select
+fi
+if [ -n "$xcode_select" ] && ! "$xcode_select" -p >/dev/null 2>&1 </dev/null; then
+  apple_tools_missing=yes
+fi
+
+# True when $1 (a name or a path) is Apple's pop-up stand-in on this Mac.
+apple_stub() {
+  [ "$apple_tools_missing" = yes ] || return 1
+  case "$1" in
+    */*) where=$1 ;;
+    *) where=$(command -v "$1" 2>/dev/null) || return 1 ;;
+  esac
+  case "$where" in
+    "$APPLE_STUB_DIR"/python|"$APPLE_STUB_DIR"/python3|"$APPLE_STUB_DIR"/python3.*) return 0 ;;
+  esac
+  return 1
+}
+
+# Version-checks a candidate, but never starts an Apple stand-in.
+try_py() {
+  apple_stub "$1" && return 1
+  py_ok "$@"
+}
+
+PY1=""
+PY2=""
+if [ -n "${INSURED_OS_PYTHON:-}" ] && try_py "$INSURED_OS_PYTHON"; then
+  PY1=$INSURED_OS_PYTHON
+fi
+if [ -z "$PY1" ] && [ "$apple_tools_missing" = yes ]; then
+  for candidate in $MAC_PYTHONS; do
+    if [ -x "$candidate" ] && try_py "$candidate"; then
+      PY1=$candidate
+      break
+    fi
+  done
+fi
+if [ -n "$PY1" ]; then
+  :
+elif command -v python3 >/dev/null 2>&1 && try_py python3; then
+  PY1=python3
+elif command -v python >/dev/null 2>&1 && try_py python; then
+  PY1=python
+elif command -v py >/dev/null 2>&1 && try_py py -3; then
+  PY1=py
+  PY2=-3
+fi
+
+if [ -z "$PY1" ]; then
+  if [ "$kind" = session ]; then
+    exit 0
+  fi
+  if [ "$apple_tools_missing" = yes ]; then
+    no_py_hook=$NO_PY_MAC_HOOK
+    no_py_other=$NO_PY_MAC_OTHER
+  else
+    no_py_hook=$NO_PY_HOOK
+    no_py_other=$NO_PY_OTHER
+  fi
+  if [ "$kind" = post ]; then
+    printf '%s\n' "$no_py_other" >&2
+    exit 0
+  fi
+  if [ "$kind" = pre ]; then
+    case "$name" in
+      pre_shell_send.py) exit 0 ;;
+      pre_site_publish.py) ask_without_python "$NO_PY_SITE" ;;
+      pre_send.py)
+        read_hook_without_python
+        case "$input" in
+          *'"tool_name"'*)
+            case "$input" in
+              *[sS][eE][nN][dD]*|*[sS][mM][sS]*|*[tT][eE][xX][tT]*|*[mM][eE][sS][sS][aA][gG][eE]*|*[mM][aA][iI][lL]*|*[wW][hH][aA][tT][sS][aA][pP][pP]*|*[cC][aA][lL][lL]*|*[vV][oO][iI][cC][eE][mM][aA][iI][lL]*|*[pP][oO][sS][tT]*|*[pP][uU][bB][lL][iI][sS][hH]*|*[bB][rR][oO][aA][dD][cC][aA][sS][tT]*|*[cC][aA][mM][pP][aA][iI][gG][nN]*|*[eE][nN][vV][eE][lL][oO][pP][eE]*|*[rR][eE][pP][lL][yY]*|*[fF][oO][rR][wW][aA][rR][dD]*|*[eE][xX][eE][cC][uU][tT][eE]*)
+                reason=$NO_PY_SEND
+                if [ "$apple_tools_missing" = yes ]; then
+                  reason="$reason I didn't start Apple's Python, because on this Mac that opens an install pop-up with no warning."
+                fi
+                ask_without_python "$reason"
+                ;;
+            esac
+            ;;
+        esac
+        exit 0
+        ;;
+      pre_eapp_action.py)
+        read_hook_without_python
+        # Remove only each sign-in phrase, leaving any separate signature or submission visible.
+        for phrase in 'sign in' 'sign-in' 'signin' 'sign up' 'sign out' 'log in'; do
+          while :; do
+            case "$input" in
+              *"$phrase"*) input=${input%%"$phrase"*}' '${input#*"$phrase"} ;;
+              *) break ;;
+            esac
+          done
+        done
+        case "$input" in
+          *[sS][uU][bB][mM][iI][tT]*|*[sS][iI][gG][nN]*|*[bB][iI][nN][dD]*|*[pP][aA][yY]*|*[pP][uU][rR][cC][hH][aA][sS][eE]*|*[eE][nN][vV][iI][aA][rR]' solicitud'*|*[fF][iI][rR][mM][aA][rR]*|*[pP][aA][gG][aA][rR]*)
+            printf '%s\n' "$NO_PY_EAPP" >&2
+            exit 2
+            ;;
+        esac
+        exit 0
+        ;;
+    esac
+    printf '%s\n' "$no_py_hook" >&2
+  else
+    printf '%s\n' "$no_py_other" >&2
+  fi
+  exit 2
+fi
+
+PYTHONDONTWRITEBYTECODE=1
+PYTHONUTF8=1
+PYTHONIOENCODING=utf-8
+export PYTHONDONTWRITEBYTECODE PYTHONUTF8 PYTHONIOENCODING
+
+if [ "$kind" = session ]; then
+  if [ -n "$PY2" ]; then
+    "$PY1" "$PY2" -B "$script" "$@" 2>/dev/null
+  else
+    "$PY1" -B "$script" "$@" 2>/dev/null
+  fi
+  exit 0
+fi
+
+if [ -n "$PY2" ]; then
+  "$PY1" "$PY2" -B "$script" "$@"
+else
+  "$PY1" -B "$script" "$@"
+fi
+rc=$?
+
+if [ "$rc" -ne 0 ] && [ "$kind" = pre ] && [ "$rc" -ne 2 ]; then
+  printf '%s\n' "$CRASH_HOOK" >&2
+  exit 2
+fi
+if [ "$kind" = post ]; then
+  exit 0
+fi
+exit "$rc"

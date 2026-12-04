@@ -1,0 +1,6 @@
+{
+  "plugin_version": "0.2.3",
+  "server_key": "insured-os-account",
+  "shell": true,
+  "stub_template_sha256": "f979ce5ac6c0d738ce5e39cc2bffcf1d4a398073f2fbb5e96ee3095f3bd77f4d"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "insured-os",
+  "owner": { "name": "Insured OS" },
+  "description": "Insured OS runs a life and annuity insurance business inside Claude. Install the plugin, then sign in with the email you ordered with.",
+  "plugins": [
+    {
+      "name": "insured-os",
+      "source": "./insured-os",
+      "displayName": "Insured OS",
+      "description": "Runs a life and annuity insurance business inside Claude: leads, follow-up, appointments, applications, client care and compliance checks. Claude drafts and prepares; the licensed agent approves, signs and submits.",
+      "category": "insurance"
+    }
+  ]
+}

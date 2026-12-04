@@ -1,0 +1,10 @@
+tab,columns
+"Leads","first_name,last_name,phone,status,next_step,next_step_date,state,product_interest,source,date_in,consent_sms,consent_call,consent_date,consent_source,consent_wording_ref,dnc_status,email,cost,notes,lead_id"
+"Households","name,state,preferred_channel,next_review,kit_status,primary_person_id,members,tags,household_id"
+"People","first_name,last_name,phone,email,role,birthday,consent_sms,consent_call,consent_email,consent_whatsapp,dnc_status,household_id,person_id"
+"Policies","household_id,carrier,product_type,status,face_amount,premium,mode,draft_day,issue_date,conversion_deadline,product_name,riders,insured_person_id,policy_id"
+"Pending cases","household_id,carrier,product_type,status,submitted,days_pending,requirements_open,last_client_update,case_id"
+"Touches","date,person_id,channel,direction,summary,template_id,approved_by,compliance_check"
+"Recruits","name,stage,state,exam_date,license_active,contracting_done,trainer,source"
+"Agents","name,status,states,weekly_appointments,weekly_apps,issued_premium,last_checkin,contract_level,eo_expires,appointments,recruited_by"
+"Money","date,carrier,policy_id,type,amount,statement_ref"
